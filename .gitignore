@@ -1,0 +1,33 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.local
+
+# Sample videos and generated results
+sample_videos/
+output/
+*.mp4
+*.mov
+*.avi
+
+# Machine learning model files
+*.task
+*.tflite
+
+# VS Code settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Testing cache
+.pytest_cache/
