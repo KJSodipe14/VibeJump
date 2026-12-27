@@ -8,6 +8,8 @@ VisionRunningMode = mp.tasks.vision.RunningMode
 
 model_path = "models/pose_landmarker_heavy.task"
 VISIBILITY_THRESHOLD = 0.5
+DEFAULT_COLOR = (255, 0, 0)  # Blue color in BGR format
+LOW_VISIBILITY_COLOR = (128, 128, 128)  # Gray color in BGR format
 
 options = PoseLandmarkerOptions(
     base_options=BaseOptions(model_asset_path=model_path),
@@ -76,12 +78,13 @@ def normalized_to_pixel(landmark, image_width, image_height):
 def draw_landmarks(image, landmarks):
     image_height, image_width = image.shape[:2]
     for landmark in landmarks:
-        if landmark.visibility < VISIBILITY_THRESHOLD:
-            continue
-
         pixel_x, pixel_y = normalized_to_pixel(landmark, image_width, image_height)
-
-        cv.circle(image, (pixel_x, pixel_y), 5, (255, 0, 0), -1)
+        if landmark.visibility < VISIBILITY_THRESHOLD:
+            color = LOW_VISIBILITY_COLOR
+        else:
+            color = DEFAULT_COLOR
+            
+        cv.circle(image, (pixel_x, pixel_y), 5, color, -1)
 
     return image
 
@@ -92,13 +95,15 @@ def draw_connections(image, landmarks, connections):
         start_landmark = landmarks[start]
         end_landmark = landmarks[end]
 
-        if start_landmark.visibility < VISIBILITY_THRESHOLD or end_landmark.visibility < VISIBILITY_THRESHOLD:
-            continue
-        
         start_pixel = normalized_to_pixel(start_landmark, image_width, image_height)
         end_pixel = normalized_to_pixel(end_landmark, image_width, image_height)
+        
+        if start_landmark.visibility < VISIBILITY_THRESHOLD or end_landmark.visibility < VISIBILITY_THRESHOLD:
+            color = LOW_VISIBILITY_COLOR
+        else:
+            color = DEFAULT_COLOR
 
-        cv.line(image, start_pixel, end_pixel, (255, 0, 0), 2)
+        cv.line(image, start_pixel, end_pixel, color, 2)
 
     return image
 
